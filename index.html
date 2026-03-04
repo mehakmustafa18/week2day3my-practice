@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order.UK – McDonald's East London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR  -->
+<nav class="navbar">
+  <div class="nav-logo"><img src="assets/LOGO 1.png" alt=""></div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Special Offers</a></li>
+    <li><a href="#" class="active-nav">Restaurants</a></li>
+    <li><a href="#">Track Order</a></li>
+  </ul>
+  <button class="cart-btn" id="cartBtn">
+    <span class="cart-icon"><img src="assets/shopping_cart.png" alt=""></span>
+    <span class="cart-badge" id="cartBadge">0</span>
+    Cart
+  </button>
+</nav>
+
+<!--  HERO  -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-tagline">I'm lovin' it!</p>
+    <h1 class="hero-title">McDonald's East London</h1>
+    <div class="hero-badges">
+      <span class="badge"><span><img src="assets/Order Completed.png" alt=""></span> Minimum Order: 12 GBP</span>
+      <span class="badge"><span><img src="assets/Motocross.png" alt=""></span> Delivery in 20–25 Minutes</span>
+    </div>
+    <div class="hero-open"><span><img src="assets/Clock.png" alt=""></span> Open until 3:00 AM</div>
+  </div>
+  <div class="hero-rating-img">
+    <div class="hero-img-box">
+      <img src="assets/Rectangle 44.png" alt="McDonald's Burger" class="hero-food-img"/>
+    </div>
+    <div class="rating-card">
+      <!-- <div class="rating-num">3.4</div>
+      <div class="stars">★★★★☆</div>
+      <div class="rating-count">1,360 reviews</div> -->
+      <img src="assets/Rectangle 64.png" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- MENU HEADER -->
+<div class="menu-header">
+  <h2>All Offers from McDonald's East London</h2>
+  <div class="search-box">
+    <span><img src="assets/Search More.png" alt=""></span>
+    <input type="text" placeholder="Search from menu..." id="searchInput" oninput="filterBySearch()"/>
+  </div>
+</div>
+
+<!--  CATEGORY TABS -->
+<div class="category-bar">
+  <button class="cat-btn active" onclick="filterCategory('all', this)">Offers</button>
+  <button class="cat-btn" onclick="filterCategory('burgers', this)">Burgers</button>
+  <button class="cat-btn" onclick="filterCategory('fries', this)">Fries</button>
+  <button class="cat-btn" onclick="filterCategory('snacks', this)">Snacks</button>
+  <button class="cat-btn" onclick="filterCategory('salads', this)">Salads</button>
+  <button class="cat-btn" onclick="filterCategory('colddrinks', this)">Cold drinks</button>
+  <button class="cat-btn" onclick="filterCategory('happymeal', this)">Happy Meal®</button>
+  <button class="cat-btn" onclick="filterCategory('desserts', this)">Desserts</button>
+  <button class="cat-btn" onclick="filterCategory('hotdrinks', this)">Hot drinks</button>
+  <button class="cat-btn" onclick="filterCategory('sauces', this)">Sauces</button>
+  <button class="cat-btn" onclick="filterCategory('orbit', this)">Orbit®</button>
+</div>
+
+<!-- MENU SECTIONS -->
+<main class="menu-main" id="menuMain"></main>
+
+<!--  DELIVERY / CONTACT / OPERATIONAL  -->
+<section class="info-section">
+  <div class="info-card light">
+    <h3><span><img src="assets/Tracking.png" alt=""></span> Delivery information</h3>
+    <p><strong>Monday:</strong> 12:00 AM–3:00 AM, 8:00 AM–3:00 AM</p>
+    <p><strong>Tuesday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Wednesday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Thursday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Friday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Saturday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Sunday:</strong> 8:00 AM–12:00 AM</p>
+    <p><strong>Estimated time until delivery:</strong> 20 min</p>
+  </div>
+  <div class="info-card light">
+    <h3><span><img src="assets/ID Verified.png" alt=""></span> Contact information</h3>
+    <p>If you have allergies or other dietary restrictions, please contact the restaurant. The restaurant will provide food-specific information upon request.</p>
+    <p><strong>Phone number</strong></p>
+    <p>+934443-43</p>
+    <p><strong>Website</strong></p>
+    <a href="http://mcdonalds.uk/" target="_blank">http://mcdonalds.uk/</a>
+  </div>
+  <div class="info-card dark">
+    <h3><span><img src="assets/Clock.png" alt=""></span> Operational Times</h3>
+    <p><strong>Monday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Tuesday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Wednesday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Thursday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Friday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Saturday:</strong> 8:00 AM–3:00 AM</p>
+    <p><strong>Sunday:</strong> 8:00 AM–3:00 AM</p>
+  </div>
+</section>
+
+<!--  KNOW MORE / FAQ -->
+<section class="faq-section">
+  <div class="faq-header">
+    <h2>Know more about us!</h2>
+    <div class="faq-tabs">
+      <button class="faq-tab active-faq" onclick="showFaq('faq1', this)">Frequent Questions</button>
+      <button class="faq-tab" onclick="showFaq('faq2', this)">Who we are?</button>
+      <button class="faq-tab" onclick="showFaq('faq3', this)">Partner Program</button>
+      <button class="faq-tab" onclick="showFaq('faq4', this)">Help & Support</button>
+    </div>
+  </div>
+  <div class="faq-body">
+    <div class="faq-body-top">
+    <div class="faq-questions">
+      <button class="faq-q active-fq" id="faq1">How does Order.UK work?</button>
+      <button class="faq-q" id="faq2">What payment methods are accepted?</button>
+      <button class="faq-q" id="faq3">Can I track my order in real-time?</button>
+      <button class="faq-q" id="faq4">Are there any special discounts or promotions available?</button>
+      <button class="faq-q" id="faq5">Is Order.UK available in my area?</button>
+    </div>
+    <div class="faq-steps">
+      <div class="step-card">
+          <strong>Place an Order!</strong>
+          <div class="step-icon"><img src="assets/order-food 1.png" alt=""></div>
+        <p>Place order through our website or Mobile app</p>
+      </div>
+      <div class="step-card">
+          <strong>Track Progress</strong>
+          <div><img src="assets/food 1.png" alt=""></div>
+        <p>You can track your order status with delivery time</p>
+      </div>
+      <div class="step-card">
+          <strong>Get your Order!</strong>
+          <div class="step-icon"><img src="assets/order 1.png" alt=""></div>
+        <p>Receive your order at a lighting fast speed!</p>
+      </div>
+    </div>
+</div>
+<p class="faq-desc">Order.UK simplifies the food ordering process. Browse through our diverse menu, select your favorite dishes, and proceed to checkout. Your delicious meal will be on its way to your doorstep in no time!</p>
+</div>
+  
+</section>
+
+<!-- CUSTOMER REVIEWS SLIDER  -->
+<section class="reviews-section">
+  <div class="reviews-header">
+    <h2>Customer Reviews</h2>
+    <div class="slider-btns">
+      <button onclick="slideReviews(-1)">&#8249;</button>
+      <button onclick="slideReviews(1)">&#8250;</button>
+    </div>
+  </div>
+  <div class="reviews-track-wrapper">
+    <div class="reviews-track" id="reviewsTrack"></div>
+  </div>
+  <div class="overall-rating">
+    <div class="big-num">3.4</div>
+    <div class="stars orange">★★★★☆</div>
+    <div class="small-text">1,360 reviews</div>
+  </div>
+</section>
+
+<!-- SIMILAR RESTAURANTS -->
+<section class="similar-section">
+  <h2>Similar Restaurants</h2>
+  <div class="similar-list" id="similarList"></div>
+</section>
+
+<!-- FOOTER  -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo footer-logo"><img src="assets/LOGO 2.png" alt=""></div>
+      <div class="app-btns">
+        <a href="#" class="app-badge"><img src="assets/Vector.png" alt=""></a>
+        <a href="#" class="app-badge">▶ <img src="assets/Vector (3).png" alt=""><br><img src="assets/Vector (4).png" alt=""></a>
+      </div>
+      <p class="company-reg" style="color: #03081F;">Company # 490039-445, Registered with House of companies.</p>
+    </div>
+    <div class="footer-newsletter">
+      <h4>Get Exclusive Deals in your Inbox</h4>
+      <div class="newsletter-form">
+        <input type="email" placeholder="youremail@gmail.com"/>
+        <button>Subscribe</button>
+      </div>
+      <p class="spam-note">we wont spam, read our <span style="text-decoration: underline;">email policy</span></p>
+      <div class="social-icons">
+        <a href="#"><img src="assets/Facebook.png" alt=""></a><a href="#"><img src="assets/Instagram.png" alt=""></a><a href="#"><img src="assets/TikTok.png" alt=""></a><a href="#"><img src="assets/Snapchat.png" alt=""></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h4>Legal Pages</h4>
+        <a href="#">Terms and conditions</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookies</a>
+        <a href="#">Modern Slavery Statement</a>
+      </div>
+      <div>
+        <h4>Important Links</h4>
+        <a href="#">Get help</a>
+        <a href="#">Add your restaurant</a>
+        <a href="#">Sign up to deliver</a>
+        <a href="#">Create a business account</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Order.uk Copyright 2025, All Rights Reserved.</span>
+    <div class="footer-bot-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Pricing</a>
+      <a href="#">Do not sell or share my personal information</a>
+    </div>
+  </div>
+</footer>
+<!-- CART MODAL --> 
+<div class="modal-overlay" id="modalOverlay" onclick="closeCartModal(event)">
+  <div class="cart-modal">
+    <div class="cart-modal-header">
+      <div class="cart-modal-img">
+        <img src="assets/Rectangle 53.png" alt="Cart" style="width:100%;height:150px;object-fit:cover;border-radius:12px 12px 0 0;"/>
+      </div>
+      <button class="close-modal" onclick="closeModal()">✕</button>
+    </div>
+    <div class="cart-items-list" id="cartItemsList"></div>
+    <div class="cart-footer">
+      <div class="cart-total-label">Total to pay <span id="cartTotal">£0.00</span></div>
+      <p class="cart-tax-note">Delivery & Tax will be calculated in the next step</p>
+      <div class="cart-actions">
+        <button class="take-back-btn" onclick="closeModal()">Take me back</button>
+        <button class="next-step-btn"><span><img src="assets/Forward Button.png" alt=""></span> Next Step</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
